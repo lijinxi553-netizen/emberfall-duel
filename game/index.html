@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emberfall Duel — a card game of resonance</title>
+  <meta name="description" content="An original offline card battler. Command elemental champions, chain resonance, and defeat the Hollow King.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand"><span class="brand-mark">✦</span> EMBERFALL <span>DUEL</span></div>
+      <div id="turn-banner">Turn 1 · Your move</div>
+      <div class="top-actions">
+        <button id="sound-btn" class="icon-btn" title="Toggle sound (M)">♪</button>
+        <button id="help-btn" class="icon-btn" title="How to play">?</button>
+        <button id="restart-btn" class="icon-btn" title="Restart duel">↻</button>
+      </div>
+    </header>
+
+    <main id="table">
+      <aside id="left-panel" class="panel">
+        <h2>Battle Chronicle</h2>
+        <div id="log" aria-live="polite"></div>
+        <div class="resonance-box">
+          <div class="resonance-title">RESONANCE</div>
+          <div id="resonance-pips"><i></i><i></i><i></i></div>
+          <p>Chain cards of one element. Three sparks unleash a starfall.</p>
+        </div>
+        <div class="score-box">
+          <div><span>Your glory</span><strong id="glory-player">0</strong></div>
+          <div><span>King's glory</span><strong id="glory-enemy">0</strong></div>
+        </div>
+      </aside>
+
+      <section id="arena">
+        <div id="enemy-zone" class="hero-zone enemy">
+          <div class="hero-card" id="enemy-hero" title="The Hollow King">
+            <div class="portrait king"><span>♛</span></div>
+            <div class="hero-meta">
+              <strong>The Hollow King</strong>
+              <small id="enemy-title">Sovereign of the Ashen Court</small>
+              <div class="hp-bar"><i id="enemy-hp-fill"></i><b id="enemy-hp">30 / 30</b></div>
+            </div>
+            <div class="hero-stats">
+              <span class="stat hp">♥ <b id="enemy-hp-num">30</b></span>
+              <span class="stat mana">◆ <b id="enemy-mana">1/1</b></span>
+              <span class="stat deck">▦ <b id="enemy-deck">20</b></span>
+            </div>
+          </div>
+          <div id="enemy-hand" class="enemy-hand" aria-label="Opponent hand"></div>
+        </div>
+
+        <div id="enemy-board" class="board enemy-board" aria-label="Opponent board"></div>
+
+        <div id="midline">
+          <span class="mid-rune">✦</span>
+          <div id="message">Choose a card, champion.</div>
+          <span class="mid-rune">✦</span>
+        </div>
+
+        <div id="player-board" class="board player-board" aria-label="Your board"></div>
+
+        <div id="player-zone" class="hero-zone player">
+          <div class="hero-card" id="player-hero" title="You, the Ember Knight">
+            <div class="portrait knight"><span>♞</span></div>
+            <div class="hero-meta">
+              <strong>You · Ember Knight</strong>
+              <small>Last light of the Starfall Order</small>
+              <div class="hp-bar player"><i id="player-hp-fill"></i><b id="player-hp">30 / 30</b></div>
+            </div>
+            <div class="hero-stats">
+              <span class="stat hp">♥ <b id="player-hp-num">30</b></span>
+              <span class="stat deck">▦ <b id="player-deck">20</b></span>
+            </div>
+          </div>
+          <div id="mana-row" aria-label="Mana crystals"></div>
+        </div>
+
+        <div id="hand" aria-label="Your hand"></div>
+      </section>
+
+      <aside id="right-panel" class="panel">
+        <h2>Card Focus</h2>
+        <div id="focus-card"></div>
+        <button id="play-btn" class="primary-btn" disabled>Play card</button>
+        <button id="end-btn" class="end-btn">End turn <span>E</span></button>
+        <div class="keys">
+          <p><b>1–8</b> select card</p>
+          <p><b>Enter</b> play selected</p>
+          <p><b>Click</b> champion, then target</p>
+          <p><b>E</b> end turn · <b>M</b> sound</p>
+        </div>
+        <div id="objective">
+          <strong>Objective</strong>
+          <p>Reduce the Hollow King to 0 ♥ before your light fades.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <section id="title-screen" class="overlay">
+    <div class="title-glow"></div>
+    <div class="title-cards" id="title-cards" aria-hidden="true"></div>
+    <div class="title-copy">
+      <div class="eyebrow">AN ORIGINAL CARD BATTLER</div>
+      <h1>EMBERFALL<br><span>DUEL</span></h1>
+      <p class="tagline">Summon elemental champions. Chain their resonance.<br>Break the Hollow King's court before the last star falls.</p>
+      <div class="difficulty" role="group" aria-label="Difficulty">
+        <button data-difficulty="story">Story</button>
+        <button data-difficulty="duel" class="active">Duel</button>
+        <button data-difficulty="legend">Legend</button>
+      </div>
+      <button id="start-btn" class="start-btn">⚔ &nbsp;Begin the duel</button>
+      <button id="how-btn" class="ghost-btn">How to play</button>
+      <div class="title-features">
+        <span>✦ 22 original cards</span><span>◆ Resonance combos</span><span>♛ Adaptive rival</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="help-screen" class="overlay hidden">
+    <div class="modal">
+      <button class="close-btn" data-close-help>×</button>
+      <div class="eyebrow">FIELD MANUAL</div>
+      <h2>How to duel</h2>
+      <div class="help-grid">
+        <div><b>1 · Spend mana</b><p>Your crystals grow each turn and refill. Click a card in hand, then a glowing slot or target — or press its number and Enter.</p></div>
+        <div><b>2 · Command champions</b><p>Champions wait a turn unless they have Rush. Click a ready champion, then an enemy champion or the King. Guard champions must be attacked first.</p></div>
+        <div><b>3 · Chain resonance</b><p>Play cards sharing an element in one turn to light resonance pips. Three pips call a starfall: 2 damage to the King and draw a card.</p></div>
+        <div><b>4 · Read the keywords</b><p><em>Shield</em> blocks one hit. <em>Venom</em> destroys any champion it wounds. <em>Drain</em> heals your hero. <em>Frozen</em> champions miss their next attack.</p></div>
+      </div>
+      <button class="start-btn small" data-close-help>Back to the table</button>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div class="end-copy">
+      <div id="end-eyebrow" class="eyebrow">THE COURT IS BROKEN</div>
+      <h2 id="end-title">VICTORY</h2>
+      <p id="end-text">The last star rises over Emberfall.</p>
+      <div id="end-stats"></div>
+      <button id="again-btn" class="start-btn">↻ &nbsp;Duel again</button>
+      <button id="title-btn" class="ghost-btn">Return to title</button>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
