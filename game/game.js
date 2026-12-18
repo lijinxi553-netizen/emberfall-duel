@@ -915,6 +915,7 @@ function petSay(kind, force=false){
   if(pet){ pet.classList.remove('bounce'); void pet.offsetWidth; pet.classList.add('bounce'); }
   clearTimeout(petTimer);
   petTimer = setTimeout(() => bubble && bubble.classList.remove('show'), 2600);
+  petTalk();
   if(!soundOn || !('speechSynthesis' in window)) return;
   try{
     speechSynthesis.cancel();
@@ -927,6 +928,35 @@ function petSay(kind, force=false){
     speechSynthesis.speak(u);
   }catch(err){ /* voice is a garnish */ }
 }
+
+/* ---------- Mimi expressions: blink + talking mouth ---------- */
+const PET_FRAMES = {normal:'pet.jpg', blink:'pet-blink.jpg', talk:'pet-talk.jpg'};
+Object.values(PET_FRAMES).forEach(src => { const i = new Image(); i.src = src; });
+let petTalking = false;
+function petFrame(name){
+  const img = document.getElementById('pet-img');
+  if(img && !img.src.endsWith(PET_FRAMES[name])) img.src = PET_FRAMES[name];
+}
+function petTalk(){
+  if(petTalking) return;
+  petTalking = true;
+  let open = true, ticks = 0;
+  const iv = setInterval(() => {
+    petFrame(open ? 'talk' : 'normal');
+    open = !open;
+    if(++ticks > 9){ clearInterval(iv); petTalking = false; petFrame('normal'); }
+  }, 175);
+}
+(function petBlink(){
+  setTimeout(function blink(){
+    if(!petTalking && !document.hidden){
+      petFrame('blink');
+      setTimeout(() => { if(!petTalking) petFrame('normal'); }, 165);
+      if(rand() < 0.28) setTimeout(() => { if(!petTalking){ petFrame('blink'); setTimeout(() => { if(!petTalking) petFrame('normal'); }, 150); } }, 330);
+    }
+    setTimeout(blink, 2300 + rand() * 2200);
+  }, 1400);
+})();
 
 /* ---------- Mimi idle life: random little actions ---------- */
 (function petLife(){
