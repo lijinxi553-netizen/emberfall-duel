@@ -354,3 +354,68 @@ body{
 }
 .draft-pick.dimmed{opacity:.25;filter:grayscale(.7);transform:scale(.94);transition:all .4s}
 #draft-cards{perspective:1100px}
+
+/* ===== Anime / kawaii card style ===== */
+body{
+  background:
+    radial-gradient(1000px 480px at 50% -8%, #ffe3f1 0%, transparent 55%),
+    radial-gradient(860px 600px at 90% 112%, #a8ecff 0%, transparent 55%),
+    radial-gradient(720px 520px at 4% 104%, #ffd6a5 0%, transparent 52%),
+    linear-gradient(180deg,#2b6cb0 0%,#2a9dbe 38%,#35b8a6 72%,#2f9e7e 100%);
+}
+.card,.creature{
+  border:3px solid #fff;border-radius:18px;color:#33305e;
+  box-shadow:0 14px 28px rgba(30,60,110,.45),0 0 0 3px color-mix(in srgb,var(--accent) 70%,white),0 0 22px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.card.fire{--c1:#ffd9c2;--c2:#fff1e6;--accent:#ff7a59}
+.card.water{--c1:#c2e9ff;--c2:#eef9ff;--accent:#3db6ff}
+.card.nature{--c1:#c9f5d6;--c2:#f2fff5;--accent:#3ecf7a}
+.card.shadow{--c1:#e3d4ff;--c2:#f7f1ff;--accent:#9b6bff}
+.card.earth{--c1:#ffe9bd;--c2:#fff8e8;--accent:#e8a93d}
+.card.storm{--c1:#fff3b0;--c2:#fffbe0;--accent:#f2c41c}
+.card.star{--c1:#ffe0f0;--c2:#fff5fa;--accent:#ff7ab8}
+.creature.fire{--c1:#ffd9c2;--c2:#fff1e6;--accent:#ff7a59}
+.creature.water{--c1:#c2e9ff;--c2:#eef9ff;--accent:#3db6ff}
+.creature.nature{--c1:#c9f5d6;--c2:#f2fff5;--accent:#3ecf7a}
+.creature.shadow{--c1:#e3d4ff;--c2:#f7f1ff;--accent:#9b6bff}
+.creature.earth{--c1:#ffe9bd;--c2:#fff8e8;--accent:#e8a93d}
+.creature.storm{--c1:#fff3b0;--c2:#fffbe0;--accent:#f2c41c}
+.creature.star{--c1:#ffe0f0;--c2:#fff5fa;--accent:#ff7ab8}
+.card{background:
+  radial-gradient(circle at 88% 8%, rgba(255,255,255,.95) 0 3px, transparent 4px),
+  radial-gradient(circle at 12% 30%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+  linear-gradient(165deg,var(--c1),var(--c2) 72%)}
+.card .art{
+  border:2px solid #fff;border-radius:14px;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 58%, rgba(255,255,255,.55) 0deg 6deg, transparent 6deg 14deg),
+    radial-gradient(circle at 50% 62%, #ffffff 0%, color-mix(in srgb,var(--accent) 38%,white) 58%, color-mix(in srgb,var(--accent) 72%,white) 100%);
+  box-shadow:0 4px 12px rgba(60,80,160,.25) inset;
+}
+.card .art::before,.card .art::after{border-color:rgba(255,255,255,.75)}
+.card .glyph{animation:chibiBob 2.2s ease-in-out infinite}
+@keyframes chibiBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.card .name{
+  color:#33305e;text-shadow:none;background:rgba(255,255,255,.82);
+  border-radius:999px;margin-left:8px;margin-right:8px;padding:2px 4px;
+  box-shadow:0 2px 8px rgba(60,80,160,.22);
+}
+.card .type{color:color-mix(in srgb,var(--accent) 78%,#33305e);font-weight:800}
+.card .text{color:#4a4670}
+.card .rarity{color:#ffb703;text-shadow:0 1px 0 #fff,0 0 10px rgba(255,183,3,.8)}
+.card .cost{border-color:#fff;background:radial-gradient(circle at 35% 30%,#d8f6ff,#35b6ff 55%,#1d7fd1)}
+.creature{background:
+  repeating-conic-gradient(from 0deg at 50% 42%, rgba(255,255,255,.4) 0deg 7deg, transparent 7deg 16deg),
+  linear-gradient(165deg,var(--c1),var(--c2) 75%)}
+.creature .glyph{animation:chibiBob 2.4s ease-in-out infinite}
+.creature .cname{color:#33305e;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.creature .keywords{color:color-mix(in srgb,var(--accent) 80%,#33305e);font-weight:800}
+.creature.ready{box-shadow:0 0 0 3px #7bf1a8,0 0 26px rgba(123,241,168,.85),0 14px 26px rgba(30,60,110,.4)}
+.card-back{
+  background:
+    radial-gradient(circle at 50% 42%, #fff 0 5px, transparent 6px),
+    repeating-radial-gradient(circle at 50% 42%, rgba(255,255,255,.65) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg,#ff9ecf,#7ab8ff 70%);
+  border-color:#fff;color:#fff;
+}
+.title-copy h1{text-shadow:0 0 36px rgba(255,182,220,.9),0 8px 0 rgba(190,90,160,.45),0 22px 48px rgba(20,50,100,.55)}
