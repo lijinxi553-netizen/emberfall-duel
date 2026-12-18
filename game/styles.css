@@ -487,3 +487,44 @@ body{
   0%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg)}
   100%{opacity:0;transform:translate(-50%,-140%) scale(.25) rotate(140deg)}
 }
+
+/* ===== Mimi desk pet ===== */
+#desk-pet{
+  position:fixed;right:14px;bottom:8px;z-index:45;width:148px;text-align:center;
+  pointer-events:none;filter:drop-shadow(0 12px 22px rgba(30,40,90,.45));
+}
+#pet-img{
+  width:148px;height:116px;object-fit:cover;object-position:50% 22%;
+  border-radius:26px 26px 20px 20px;border:3px solid #fff;
+  box-shadow:0 0 0 3px rgba(255,158,207,.75),0 14px 30px rgba(30,40,90,.4);
+  animation:petBreathe 3s ease-in-out infinite;
+}
+@keyframes petBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#desk-pet.bounce #pet-img{animation:petBounce .62s cubic-bezier(.2,1.8,.4,1)}
+@keyframes petBounce{
+  0%{transform:translateY(0) scale(1,1)}
+  35%{transform:translateY(-24px) scale(.94,1.08) rotate(-3deg)}
+  65%{transform:translateY(2px) scale(1.07,.9) rotate(2deg)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+#pet-name{
+  display:inline-block;margin-top:-13px;position:relative;padding:2px 14px;border-radius:999px;
+  background:linear-gradient(180deg,#ffd6ec,#ff9ecf);color:#7a2452;font-weight:800;font-size:13px;
+  border:2px solid #fff;box-shadow:0 6px 14px rgba(160,60,120,.4);
+}
+#pet-bubble{
+  position:absolute;right:104px;bottom:104px;width:max-content;max-width:210px;
+  background:#fff;color:#5b2a4a;font-weight:700;font-size:15px;line-height:1.35;
+  padding:10px 14px;border-radius:18px;border:2px solid #ffb6dc;
+  box-shadow:0 12px 26px rgba(90,40,90,.35);
+  opacity:0;transform:translateY(8px) scale(.85);transform-origin:100% 100%;
+  transition:all .28s cubic-bezier(.2,1.6,.4,1);
+}
+#pet-bubble::after{
+  content:"";position:absolute;right:-9px;bottom:16px;width:16px;height:16px;background:#fff;
+  border-right:2px solid #ffb6dc;border-bottom:2px solid #ffb6dc;transform:rotate(-45deg);
+}
+#pet-bubble.show{opacity:1;transform:translateY(0) scale(1)}
+@media (max-width:1080px){#desk-pet{display:none}}
+#pet-bubble{z-index:3;right:118px}
+#pet-img{position:relative;z-index:1}

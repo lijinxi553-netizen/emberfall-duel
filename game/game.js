@@ -168,7 +168,8 @@ function checkEnd(){
 function endGame(won){
   S.over = true; S.phase = 'over';
   sound(won ? 'win' : 'lose');
-  if(won && stage < STAGES.length - 1 && !params.get('shot')){ showDraft(); render(); return; }
+  if(won && stage < STAGES.length - 1 && !params.get('shot')){ petSay('draft', true); showDraft(); render(); return; }
+  petSay(won ? 'win' : 'lose', true);
   const screen = $('end-screen');
   screen.classList.remove('hidden');
   screen.querySelector('.end-copy').classList.toggle('defeat', !won);
@@ -236,6 +237,7 @@ function resonanceStep(side, def){
     damageHero(S.enemy, 2, S.player);
     drawCard(S.player);
     sound('resonance');
+    petSay('ripple', true);
   }
 }
 function playCard(side, card, opts={}){
@@ -246,7 +248,8 @@ function playCard(side, card, opts={}){
   side.mana -= def.cost;
   if(side.isPlayer) S.stats.cards += 1;
   log((side.isPlayer ? 'You play ' : STAGES[stage].name+' plays ') + def.name + '.', side.isPlayer ? 'good' : 'bad');
-  sound('play');
+  sound(def.type === 'spell' ? 'spell' : 'play');
+  if(side.isPlayer) petSay(def.type === 'spell' ? 'spell' : 'play');
   if(def.type === 'creature'){
     let slot = opts.slot;
     if(slot == null || side.board[slot]) slot = side.board.findIndex(s => !s);
@@ -679,7 +682,7 @@ function sound(kind){
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if(audioCtx.state === 'suspended') audioCtx.resume();
-    const notes = {select:[660], play:[392,587], attack:[196,147], hit:[110],
+    const notes = {select:[660], play:[392,587,880], spell:[659,988,1319,1760], attack:[196,147], hit:[110],
       shield:[880,1175], heal:[523,659,784], frost:[1047,784], meteor:[98,65],
       resonance:[659,880,1319], draft:[523,659,784,1047,1319,1568], turn:[440,554], win:[523,659,784,1047], lose:[392,330,262,196]}[kind] || [440];
     notes.forEach((freq,i) => {
@@ -763,6 +766,7 @@ function shotBattle(climax=false){
                     : 'Sunrise Phoenix is ready. Choose its landing slot.');
   $('title-screen').classList.add('hidden');
   render();
+  petSay('play', true);
   if(climax){
     setTimeout(() => { fxAt('enemy-hero','🌊 SPLASH 🌊','gold'); burstAt('enemy-hero'); }, 250);
     setTimeout(() => fxAtCreature(e.board[1], '-4', ''), 450);
@@ -852,6 +856,44 @@ document.addEventListener('keydown', (ev) => {
     }
   }
 });
+
+/* ---------- Mimi the desk pet: soft cute voice ---------- */
+const PET_LINES = {
+  play: ['好厉害呀～','这张牌出得真棒！','哇，漂亮的一手！','船长最棒啦～','就是这样，冲鸭！'],
+  spell: ['魔法闪闪发光耶！','哇，好漂亮的法术～','对面要倒霉啦，嘿嘿'],
+  attack: ['打得好！','就是这样，揍他！','好痛的样子，嘿嘿～'],
+  ripple: ['涟漪连锁，好帅呀！','哗啦啦，水花四溅～'],
+  draft: ['选这张选这张！','新伙伴来啦～','牌组越来越强了呢'],
+  win: ['赢啦赢啦！船长最厉害！','太棒了，抱抱～'],
+  lose: ['没关系没关系，再来一局嘛','呜呜，下一局一定赢'],
+  turn: ['轮到我们啦～','想想出哪张好呢'],
+  hurt: ['哎呀，好痛……','船长小心呀！'],
+};
+let petTimer = null, lastPetAt = 0;
+function petSay(kind, force=false){
+  const now = Date.now();
+  if(!force && now - lastPetAt < 2600) return;
+  lastPetAt = now;
+  const lines = PET_LINES[kind] || PET_LINES.play;
+  const text = lines[Math.floor(rand() * lines.length)];
+  const bubble = $('pet-bubble'), pet = $('desk-pet');
+  if(bubble){ bubble.textContent = text; bubble.classList.add('show'); }
+  if(pet){ pet.classList.remove('bounce'); void pet.offsetWidth; pet.classList.add('bounce'); }
+  clearTimeout(petTimer);
+  petTimer = setTimeout(() => bubble && bubble.classList.remove('show'), 2600);
+  if(!soundOn || !('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[～💕]/g,''));
+    u.lang = 'zh-CN'; u.pitch = 1.9; u.rate = 1.08; u.volume = 0.85;
+    const voices = speechSynthesis.getVoices();
+    const cute = voices.find(v => /zh|cmn/i.test(v.lang) && /female|xiaoxiao|ting|mei|yao/i.test(v.name))
+      || voices.find(v => /zh|cmn/i.test(v.lang))
+      || voices.find(v => /ja/i.test(v.lang));
+    if(cute) u.voice = cute;
+    speechSynthesis.speak(u);
+  }catch(err){ /* voice is a garnish */ }
+}
 
 /* ---------- mouse sparkle trail ---------- */
 (function mouseTrail(){
