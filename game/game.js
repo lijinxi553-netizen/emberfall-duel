@@ -904,6 +904,17 @@ const PET_LINES = {
   hurt: ['Owie... that hurt','Careful, Captain!'],
 };
 let petTimer = null, lastPetAt = 0;
+const PET_CLIPS = {
+  play:['voice/play1.mp3','voice/play2.mp3'],
+  spell:['voice/spell.mp3'],
+  attack:['voice/attack.mp3'],
+  ripple:['voice/ripple.mp3'],
+  draft:['voice/draft.mp3'],
+  win:['voice/win.mp3'],
+  lose:['voice/lose.mp3'],
+  turn:['voice/turn.mp3'],
+  hurt:['voice/lose.mp3']
+};
 function petSay(kind, force=false){
   const now = Date.now();
   if(!force && now - lastPetAt < 2600) return;
@@ -916,16 +927,12 @@ function petSay(kind, force=false){
   clearTimeout(petTimer);
   petTimer = setTimeout(() => bubble && bubble.classList.remove('show'), 2600);
   petTalk();
-  if(!soundOn || !('speechSynthesis' in window)) return;
+  if(!soundOn) return;
   try{
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/[～💕]/g,''));
-    u.lang = 'en-US'; u.pitch = 1.85; u.rate = 1.05; u.volume = 0.85;
-    const voices = speechSynthesis.getVoices();
-    const cute = voices.find(v => /^en/i.test(v.lang) && /female|samantha|zira|aria|jenny|google us english/i.test(v.name))
-      || voices.find(v => /^en/i.test(v.lang));
-    if(cute) u.voice = cute;
-    speechSynthesis.speak(u);
+    const clips = PET_CLIPS[kind] || PET_CLIPS.play;
+    const audio = new Audio(clips[Math.floor(rand() * clips.length)]);
+    audio.volume = 0.95;
+    audio.play().catch(() => {});
   }catch(err){ /* voice is a garnish */ }
 }
 
