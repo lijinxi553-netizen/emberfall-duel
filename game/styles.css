@@ -335,3 +335,22 @@ body{
 .draft-pick .card .text{font-size:12px;margin-left:20px;margin-right:20px}
 .draft-pick span{color:#2a1703;font-weight:800;background:linear-gradient(180deg,#ffe9a8,#e8b64c);
   border-radius:999px;padding:7px 20px;font-size:14px}
+
+/* draft pick animation */
+.draft-pick{animation:draftIn .7s cubic-bezier(.2,1.5,.35,1) both;transform-origin:50% 90%}
+.draft-pick:nth-child(2){animation-delay:.14s}
+.draft-pick:nth-child(3){animation-delay:.28s}
+@keyframes draftIn{
+  from{opacity:0;transform:translateY(90px) rotateY(88deg) scale(.72)}
+  60%{opacity:1;transform:translateY(-12px) rotateY(-8deg) scale(1.04)}
+  to{opacity:1;transform:translateY(0) rotateY(0) scale(1)}
+}
+.draft-pick:hover{transform:translateY(-10px) scale(1.05) rotate(-1deg)}
+.draft-pick.chosen{animation:draftChosen .65s cubic-bezier(.3,-0.2,.4,1) both;z-index:5}
+@keyframes draftChosen{
+  0%{transform:translateY(-10px) scale(1.05)}
+  35%{transform:translateY(-46px) scale(1.18) rotate(2deg);box-shadow:0 0 0 4px #ffe9a8,0 0 64px rgba(255,214,120,.95)}
+  100%{transform:translateY(30px) scale(.35) rotate(-6deg);opacity:0}
+}
+.draft-pick.dimmed{opacity:.25;filter:grayscale(.7);transform:scale(.94);transition:all .4s}
+#draft-cards{perspective:1100px}

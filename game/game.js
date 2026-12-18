@@ -194,12 +194,24 @@ function showDraft(){
     '<button class="draft-pick" data-draft="'+id+'">'+cardHTML(makeCard(id))+'<span>Add to deck</span></button>').join('');
   document.querySelectorAll('[data-draft]').forEach(btn =>
     btn.addEventListener('click', () => {
-      drafted.push(btn.dataset.draft);
-      stage += 1;
-      $('draft-screen').classList.add('hidden');
-      newGame(); sound('win');
+      if(btn.classList.contains('chosen')) return;
+      document.querySelectorAll('[data-draft]').forEach(b => {
+        if(b !== btn) b.classList.add('dimmed');
+      });
+      btn.classList.add('chosen');
+      sound('draft');
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top + r.height/2);
+      spawnFloat(r.left + r.width/2, r.top - 6, '✦ Added to deck ✦', 'gold');
+      setTimeout(() => {
+        drafted.push(btn.dataset.draft);
+        stage += 1;
+        $('draft-screen').classList.add('hidden');
+        newGame(); sound('turn');
+      }, 680);
     }));
   $('draft-screen').classList.remove('hidden');
+  sound('resonance');
 }
 
 /* ---------- playing cards ---------- */
@@ -669,7 +681,7 @@ function sound(kind){
     if(audioCtx.state === 'suspended') audioCtx.resume();
     const notes = {select:[660], play:[392,587], attack:[196,147], hit:[110],
       shield:[880,1175], heal:[523,659,784], frost:[1047,784], meteor:[98,65],
-      resonance:[659,880,1319], turn:[440,554], win:[523,659,784,1047], lose:[392,330,262,196]}[kind] || [440];
+      resonance:[659,880,1319], draft:[523,659,784,1047,1319,1568], turn:[440,554], win:[523,659,784,1047], lose:[392,330,262,196]}[kind] || [440];
     notes.forEach((freq,i) => {
       const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.type = kind==='hit' || kind==='meteor' ? 'sawtooth' : 'triangle';
