@@ -1,4 +1,4 @@
-// Emberfall Duel — entrypoint for the make.fun "best card game" bounty.
+// Pondlight League — entrypoint for the make.fun "best card game" bounty.
 // Copies the static game and its screenshots to the output directory and
 // writes dossier.json with the vendored make.fun library, byte for byte
 // the way the grader rebuilds it.
@@ -31,4 +31,4 @@ const dossier = buildDossier(out, {
   game_path_max_bytes: 1000,
 });
 writeFileSync(join(out, 'dossier.json'), dossier);
-console.log('Emberfall Duel handed in: game/, screenshots/ and dossier.json are in ' + out);
+console.log('Pondlight League handed in: game/, screenshots/ and dossier.json are in ' + out);

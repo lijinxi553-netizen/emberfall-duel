@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Emberfall Duel — a card game of resonance</title>
-  <meta name="description" content="An original offline card battler. Command elemental champions, chain resonance, and defeat the Hollow King.">
+  <title>Pondlight League — Captain Duck's card campaign</title>
+  <meta name="description" content="An original offline card battler. Lead Captain Duck through a 3-rival campaign, draft cards between wins, chain Ripple combos, and dethrone King Mudbeak.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <canvas id="stars" aria-hidden="true"></canvas>
   <div id="app">
     <header id="topbar">
-      <div class="brand"><span class="brand-mark">✦</span> EMBERFALL <span>DUEL</span></div>
+      <div class="brand"><span class="brand-mark">🦆</span> PONDLIGHT <span>LEAGUE</span></div>
       <div id="turn-banner">Turn 1 · Your move</div>
       <div class="top-actions">
         <button id="sound-btn" class="icon-btn" title="Toggle sound (M)">♪</button>
@@ -22,26 +22,27 @@
 
     <main id="table">
       <aside id="left-panel" class="panel">
-        <h2>Battle Chronicle</h2>
+        <h2>Pond Chronicle</h2>
         <div id="log" aria-live="polite"></div>
         <div class="resonance-box">
-          <div class="resonance-title">RESONANCE</div>
+          <div class="resonance-title">🌊 RIPPLE CHAIN</div>
           <div id="resonance-pips"><i></i><i></i><i></i></div>
-          <p>Chain cards of one element. Three sparks unleash a starfall.</p>
+          <p>Chain cards of one element. Three in a row splash your rival for 2 and draw a card.</p>
         </div>
+        <div id="stage-label">🦫 → 🪶 → 👑 Match 1 of 3</div>
         <div class="score-box">
-          <div><span>Your glory</span><strong id="glory-player">0</strong></div>
-          <div><span>King's glory</span><strong id="glory-enemy">0</strong></div>
+          <div><span>Your splashes</span><strong id="glory-player">0</strong></div>
+          <div><span>Rival splashes</span><strong id="glory-enemy">0</strong></div>
         </div>
       </aside>
 
       <section id="arena">
         <div id="enemy-zone" class="hero-zone enemy">
-          <div class="hero-card" id="enemy-hero" title="The Hollow King">
-            <div class="portrait king"><span>♛</span></div>
+          <div class="hero-card" id="enemy-hero" title="Your rival">
+            <div class="portrait king"><span id="enemy-glyph">🦫</span></div>
             <div class="hero-meta">
-              <strong>The Hollow King</strong>
-              <small id="enemy-title">Sovereign of the Ashen Court</small>
+              <strong id="enemy-name">Bramble the Beaver</strong>
+              <small id="enemy-title">Match 1 of 3</small>
               <div class="hp-bar"><i id="enemy-hp-fill"></i><b id="enemy-hp">30 / 30</b></div>
             </div>
             <div class="hero-stats">
@@ -57,18 +58,18 @@
 
         <div id="midline">
           <span class="mid-rune">✦</span>
-          <div id="message">Choose a card, champion.</div>
+          <div id="message">Choose a card, Captain.</div>
           <span class="mid-rune">✦</span>
         </div>
 
         <div id="player-board" class="board player-board" aria-label="Your board"></div>
 
         <div id="player-zone" class="hero-zone player">
-          <div class="hero-card" id="player-hero" title="You, the Ember Knight">
-            <div class="portrait knight"><span>♞</span></div>
+          <div class="hero-card" id="player-hero" title="You, Captain Duck">
+            <div class="portrait knight"><span>🦆</span></div>
             <div class="hero-meta">
-              <strong>You · Ember Knight</strong>
-              <small>Last light of the Starfall Order</small>
+              <strong>You · Captain Duck</strong>
+              <small>Defender of the Golden Lily</small>
               <div class="hp-bar player"><i id="player-hp-fill"></i><b id="player-hp">30 / 30</b></div>
             </div>
             <div class="hero-stats">
@@ -90,12 +91,12 @@
         <div class="keys">
           <p><b>1–8</b> select card</p>
           <p><b>Enter</b> play selected</p>
-          <p><b>Click</b> champion, then target</p>
+          <p><b>Click</b> critter, then target</p>
           <p><b>E</b> end turn · <b>M</b> sound</p>
         </div>
         <div id="objective">
           <strong>Objective</strong>
-          <p>Reduce the Hollow King to 0 ♥ before your light fades.</p>
+          <p>Beat all 3 rivals — 🦫 Bramble, 🪶 Madame Heron, 👑 King Mudbeak. Draft a card after every win!</p>
         </div>
       </aside>
     </main>
@@ -107,18 +108,18 @@
     <div class="title-glow"></div>
     <div class="title-cards" id="title-cards" aria-hidden="true"></div>
     <div class="title-copy">
-      <div class="eyebrow">AN ORIGINAL CARD BATTLER</div>
-      <h1>EMBERFALL<br><span>DUEL</span></h1>
-      <p class="tagline">Summon elemental champions. Chain their resonance.<br>Break the Hollow King's court before the last star falls.</p>
+      <div class="eyebrow">A 3-MATCH CARD CAMPAIGN</div>
+      <h1>PONDLIGHT<br><span>LEAGUE</span></h1>
+      <p class="tagline">🦆 Captain Duck vs the pond's three toughest rivals.<br>Win a match, <b>draft a card</b>, build your deck, take the Golden Lily!</p>
       <div class="difficulty" role="group" aria-label="Difficulty">
         <button data-difficulty="story">Story</button>
         <button data-difficulty="duel" class="active">Duel</button>
         <button data-difficulty="legend">Legend</button>
       </div>
-      <button id="start-btn" class="start-btn">⚔ &nbsp;Begin the duel</button>
+      <button id="start-btn" class="start-btn">🦆 &nbsp;Start the campaign</button>
       <button id="how-btn" class="ghost-btn">How to play</button>
       <div class="title-features">
-        <span>✦ 22 original cards</span><span>◆ Resonance combos</span><span>♛ Adaptive rival</span>
+        <span>🃏 22 original cards</span><span>🌊 Ripple combos</span><span>🏆 Draft after every win</span>
       </div>
     </div>
   </section>
@@ -127,24 +128,33 @@
     <div class="modal">
       <button class="close-btn" data-close-help>×</button>
       <div class="eyebrow">FIELD MANUAL</div>
-      <h2>How to duel</h2>
+      <h2>How to play</h2>
       <div class="help-grid">
         <div><b>1 · Spend mana</b><p>Your crystals grow each turn and refill. Click a card in hand, then a glowing slot or target — or press its number and Enter.</p></div>
-        <div><b>2 · Command champions</b><p>Champions wait a turn unless they have Rush. Click a ready champion, then an enemy champion or the King. Guard champions must be attacked first.</p></div>
-        <div><b>3 · Chain resonance</b><p>Play cards sharing an element in one turn to light resonance pips. Three pips call a starfall: 2 damage to the King and draw a card.</p></div>
-        <div><b>4 · Read the keywords</b><p><em>Shield</em> blocks one hit. <em>Venom</em> destroys any champion it wounds. <em>Drain</em> heals your hero. <em>Frozen</em> champions miss their next attack.</p></div>
+        <div><b>2 · Command critters</b><p>Critters wait a turn unless they have Rush. Click a ready critter, then a rival critter or hero. Guard critters must be attacked first.</p></div>
+        <div><b>3 · Chain ripples 🌊</b><p>Play cards sharing an element in one turn to light ripple pips. Three pips splash your rival for 2 and draw a card.</p></div>
+        <div><b>4 · Win, draft, repeat 🏆</b><p>Beat 🦫 Bramble and 🪶 Madame Heron, draft 1 of 3 cards into your deck after each win, then dethrone 👑 King Mudbeak. <em>Shield</em> blocks a hit, <em>Venom</em> is deadly, <em>Drain</em> heals.</p></div>
       </div>
       <button class="start-btn small" data-close-help>Back to the table</button>
     </div>
   </section>
 
+  <section id="draft-screen" class="overlay hidden">
+    <div class="draft-copy">
+      <div class="eyebrow">🏆 MATCH WON — DRAFT A CARD</div>
+      <h2 id="draft-title">You win!</h2>
+      <p id="draft-sub">Draft 1 card into your deck.</p>
+      <div id="draft-cards"></div>
+    </div>
+  </section>
+
   <section id="end-screen" class="overlay hidden">
     <div class="end-copy">
-      <div id="end-eyebrow" class="eyebrow">THE COURT IS BROKEN</div>
+      <div id="end-eyebrow" class="eyebrow">PONDLIGHT CHAMPION</div>
       <h2 id="end-title">VICTORY</h2>
-      <p id="end-text">The last star rises over Emberfall.</p>
+      <p id="end-text">Captain Duck rules the pond!</p>
       <div id="end-stats"></div>
-      <button id="again-btn" class="start-btn">↻ &nbsp;Duel again</button>
+      <button id="again-btn" class="start-btn">↻ &nbsp;Play again</button>
       <button id="title-btn" class="ghost-btn">Return to title</button>
     </div>
   </section>

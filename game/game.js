@@ -1,30 +1,31 @@
 'use strict';
-/* Emberfall Duel — an original, offline card battler.
-   Command elemental champions, chain resonance, break the Hollow King. */
+/* Pondlight League — an original, offline card battler.
+   Lead Captain Duck through a 3-rival campaign: draft a card after every win,
+   chain Ripple combos, and dethrone King Mudbeak. */
 
 const CARDS = {
-  emberImp:      {name:'Ember Imp',        cost:1, type:'creature', element:'fire',   glyph:'♨', atk:2, hp:1, keywords:['Rush'],            text:'Rush. A spark with teeth.'},
-  tideSprite:    {name:'Tide Sprite',      cost:1, type:'creature', element:'water',  glyph:'≈', atk:1, hp:3, keywords:[],                  text:'When played, draw a card.', onPlay:'draw'},
-  thornCub:      {name:'Thorn Cub',        cost:2, type:'creature', element:'nature', glyph:'♣', atk:2, hp:3, keywords:['Guard'],           text:'Guard. Small, brave, thorny.'},
-  stoneSentinel: {name:'Stone Sentinel',   cost:2, type:'creature', element:'earth',  glyph:'♜', atk:1, hp:5, keywords:['Guard'],           text:'Guard. It has never blinked.'},
-  voidAcolyte:   {name:'Void Acolyte',     cost:2, type:'creature', element:'shadow', glyph:'☾', atk:3, hp:2, keywords:['Drain'],           text:'Drain. It drinks the dark.'},
-  stormHawk:     {name:'Storm Hawk',       cost:3, type:'creature', element:'storm',  glyph:'ϟ', atk:3, hp:2, keywords:['Rush'],            text:'Rush. Thunder arrives first.'},
-  frostKnight:   {name:'Frost Knight',     cost:3, type:'creature', element:'water',  glyph:'♞', atk:2, hp:5, keywords:['Shield'],          text:'Shield. Winter keeps its oath.'},
-  flameDancer:   {name:'Flame Dancer',     cost:3, type:'creature', element:'fire',   glyph:'♫', atk:4, hp:3, keywords:[],                  text:'Every step leaves a cinder.'},
-  groveGuardian: {name:'Grove Guardian',   cost:4, type:'creature', element:'nature', glyph:'♧', atk:3, hp:6, keywords:['Guard'],           text:'Guard. When played, heal your hero 3.', onPlay:'heal3'},
-  shadowReaper:  {name:'Shadow Reaper',    cost:4, type:'creature', element:'shadow', glyph:'†', atk:5, hp:3, keywords:['Venom'],           text:'Venom. One touch is enough.'},
-  crystalGolem:  {name:'Crystal Golem',    cost:5, type:'creature', element:'earth',  glyph:'◆', atk:4, hp:7, keywords:['Shield'],          text:'Shield. A mountain that learned to walk.'},
-  phoenix:       {name:'Ash Phoenix',      cost:6, type:'creature', element:'fire',   glyph:'♛', atk:6, hp:5, keywords:['Rush'],            text:'Rush. When played, deal 1 to all enemy champions.', onPlay:'splash1'},
-  tideLeviathan: {name:'Tide Leviathan',   cost:7, type:'creature', element:'water',  glyph:'♆', atk:7, hp:8, keywords:['Guard'],           text:'Guard. The deep stands up.'},
-  starDragon:    {name:'Starfall Dragon',  cost:8, type:'creature', element:'star',   glyph:'★', atk:8, hp:7, keywords:['Shield','Rush'],   text:'Shield, Rush. The last star, descending.'},
-  spark:         {name:'Cinder Spark',     cost:1, type:'spell',    element:'fire',   glyph:'✦', target:'enemyAny',       text:'Deal 2 damage to an enemy.'},
-  healingRain:   {name:'Healing Rain',     cost:2, type:'spell',    element:'water',  glyph:'☂', target:'none',           text:'Heal your hero 6. Draw a card.'},
-  arcaneSurge:   {name:'Arcane Surge',     cost:2, type:'spell',    element:'star',   glyph:'✧', target:'none',           text:'Gain 2 mana this turn. Draw a card.'},
-  blessing:      {name:'Ember Blessing',   cost:2, type:'spell',    element:'nature', glyph:'❀', target:'friendlyCreature',text:'Give a friendly champion +2/+2 and Shield.'},
-  shadowPact:    {name:'Shadow Pact',      cost:3, type:'spell',    element:'shadow', glyph:'☠', target:'none',           text:'Deal 3 to the enemy hero. Draw 2. Lose 2 health.'},
-  fireball:      {name:'Sunfire Bolt',     cost:4, type:'spell',    element:'fire',   glyph:'☀', target:'enemyAny',       text:'Deal 5 damage to an enemy.'},
-  frostNova:     {name:'Frost Nova',       cost:4, type:'spell',    element:'water',  glyph:'❄', target:'none',           text:'Deal 2 to all enemy champions and Freeze them.'},
-  meteor:        {name:'Starfall Meteor',  cost:7, type:'spell',    element:'star',   glyph:'☄', target:'none',           text:'Deal 4 to all enemy champions and 3 to their hero.'},
+  emberImp:      {name:'Puddle Imp',        cost:1, type:'creature', element:'fire',   glyph:'🦟', atk:2, hp:1, keywords:['Rush'],            text:'Rush. Small wings, big opinions.'},
+  tideSprite:    {name:'Bubble Sprite',      cost:1, type:'creature', element:'water',  glyph:'🫧', atk:1, hp:3, keywords:[],                  text:'When played, draw a card.', onPlay:'draw'},
+  thornCub:      {name:'Bramble Cub',        cost:2, type:'creature', element:'nature', glyph:'🦔', atk:2, hp:3, keywords:['Guard'],           text:'Guard. Small, brave, thorny.'},
+  stoneSentinel: {name:'Pebble Turtle',   cost:2, type:'creature', element:'earth',  glyph:'🐢', atk:1, hp:5, keywords:['Guard'],           text:'Guard. It has never blinked.'},
+  voidAcolyte:   {name:'Moon Moth',     cost:2, type:'creature', element:'shadow', glyph:'🦋', atk:3, hp:2, keywords:['Drain'],           text:'Drain. It drinks the dark.'},
+  stormHawk:     {name:'Kite Hawk',       cost:3, type:'creature', element:'storm',  glyph:'🪁', atk:3, hp:2, keywords:['Rush'],            text:'Rush. Thunder arrives first.'},
+  frostKnight:   {name:'Sir Quacksalot',     cost:3, type:'creature', element:'water',  glyph:'🦆', atk:2, hp:5, keywords:['Shield'],          text:'Shield. A duck in shining armour.'},
+  flameDancer:   {name:'Firefly Dancer',     cost:3, type:'creature', element:'fire',   glyph:'✨', atk:4, hp:3, keywords:[],                  text:'Every step leaves a cinder.'},
+  groveGuardian: {name:'Old Willow',   cost:4, type:'creature', element:'nature', glyph:'🌳', atk:3, hp:6, keywords:['Guard'],           text:'Guard. When played, heal your hero 3.', onPlay:'heal3'},
+  shadowReaper:  {name:'Sly Fox',    cost:4, type:'creature', element:'shadow', glyph:'🦊', atk:5, hp:3, keywords:['Venom'],           text:'Venom. One touch is enough.'},
+  crystalGolem:  {name:'Boulder Badger',    cost:5, type:'creature', element:'earth',  glyph:'🦡', atk:4, hp:7, keywords:['Shield'],          text:'Shield. A mountain that learned to walk.'},
+  phoenix:       {name:'Sunrise Phoenix',      cost:6, type:'creature', element:'fire',   glyph:'🐦‍🔥', atk:6, hp:5, keywords:['Rush'],            text:'Rush. When played, splash 1 to all rival critters.', onPlay:'splash1'},
+  tideLeviathan: {name:'Grandma Whale',   cost:7, type:'creature', element:'water',  glyph:'🐳', atk:7, hp:8, keywords:['Guard'],           text:'Guard. The deep stands up.'},
+  starDragon:    {name:'Aurora Dragon',  cost:8, type:'creature', element:'star',   glyph:'🐉', atk:8, hp:7, keywords:['Shield','Rush'],   text:'Shield, Rush. It naps on rainbows.'},
+  spark:         {name:'Pebble Toss',     cost:1, type:'spell',    element:'fire',   glyph:'🪨', target:'enemyAny',       text:'Deal 2 damage to an enemy.'},
+  healingRain:   {name:'Spring Shower',     cost:2, type:'spell',    element:'water',  glyph:'🌦️', target:'none',           text:'Heal your hero 6. Draw a card.'},
+  arcaneSurge:   {name:'Second Wind',     cost:2, type:'spell',    element:'star',   glyph:'🌬️', target:'none',           text:'Gain 2 mana this turn. Draw a card.'},
+  blessing:      {name:'Lily Blessing',   cost:2, type:'spell',    element:'nature', glyph:'🪷', target:'friendlyCreature',text:'Give a friendly critter +2/+2 and Shield.'},
+  shadowPact:    {name:'Midnight Bargain',      cost:3, type:'spell',    element:'shadow', glyph:'🌙', target:'none',           text:'Deal 3 to the enemy hero. Draw 2. Lose 2 health.'},
+  fireball:      {name:'Sunbeam',     cost:4, type:'spell',    element:'fire',   glyph:'☀️', target:'enemyAny',       text:'Deal 5 damage to an enemy.'},
+  frostNova:     {name:'First Frost',       cost:4, type:'spell',    element:'water',  glyph:'❄️', target:'none',           text:'Deal 2 to all rival critters and Freeze them.'},
+  meteor:        {name:'Comet Splash',  cost:7, type:'spell',    element:'star',   glyph:'☄️', target:'none',           text:'Deal 4 to all rival critters and 3 to their hero.'},
 };
 const DECK_RECIPE = [
   ['emberImp',2],['tideSprite',2],['thornCub',2],['stoneSentinel',1],['voidAcolyte',2],
@@ -43,6 +44,13 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 let uidCounter = 1;
 
 let difficulty = 'duel';
+const STAGES = [
+  {name:'Bramble the Beaver', title:'Dam-builder of the Lower Pond', glyph:'🦫', hp:24},
+  {name:'Madame Heron', title:'Elegance, with a spear', glyph:'🪶', hp:28},
+  {name:'King Mudbeak', title:'Usurper of the Golden Lily', glyph:'👑', hp:32},
+];
+let stage = 0;
+let drafted = [];
 let soundOn = true;
 let audioCtx = null;
 let S = null;
@@ -53,29 +61,30 @@ function makeCard(defId){
     canAttack:false, shield:(d.keywords||[]).includes('Shield'),
     frozen:false, justPlayed:false};
 }
-function buildDeck(){
+function buildDeck(isPlayer=false){
   const deck = [];
   for(const [id,count] of DECK_RECIPE) for(let i=0;i<count;i++) deck.push(makeCard(id));
+  if(isPlayer) for(const id of drafted) deck.push(makeCard(id));
   return shuffle(deck);
 }
 function makeSide(isPlayer){
-  const hp = isPlayer ? 30 : (difficulty==='story' ? 26 : difficulty==='legend' ? 34 : 30);
-  return {isPlayer, hp, maxHp:hp, mana:0, maxMana:0, deck:buildDeck(), hand:[],
+  const hp = isPlayer ? 30 : STAGES[stage].hp + (difficulty==='story' ? -4 : difficulty==='legend' ? 4 : 0);
+  return {isPlayer, hp, maxHp:hp, mana:0, maxMana:0, deck:buildDeck(isPlayer), hand:[],
     board:[null,null,null,null], glory:0, fatigue:0};
 }
 function newGame(){
   uidCounter = 1;
   S = {player:makeSide(true), enemy:makeSide(false), turn:1, phase:'player',
     selectedHand:null, selectedAttacker:null, focusUid:null,
-    lastElement:null, resonance:0, log:[], message:'Choose a card, champion.',
+    lastElement:null, resonance:0, log:[], message:'Choose a card, Captain.',
     over:false, stats:{damage:0, cards:0, slain:0}};
   for(let i=0;i<4;i++){ drawCard(S.player,true); drawCard(S.enemy,true); }
   if(difficulty==='legend') drawCard(S.enemy,true);
   startTurn(S.player, true);
-  log('The duel begins. The Hollow King watches from his ash throne.','good');
+  log('Match '+(stage+1)+' of 3 — '+STAGES[stage].name+' '+STAGES[stage].glyph+' splashes into the arena!','good');
   render();
 }
-function sideName(side){ return side.isPlayer ? 'You' : 'The Hollow King'; }
+function sideName(side){ return side.isPlayer ? 'You' : STAGES[stage].name; }
 function foeOf(side){ return side.isPlayer ? S.enemy : S.player; }
 function log(text, cls=''){ S.log.unshift({text,cls}); S.log = S.log.slice(0,8); }
 function setMessage(text){ S.message = text; }
@@ -159,20 +168,38 @@ function checkEnd(){
 function endGame(won){
   S.over = true; S.phase = 'over';
   sound(won ? 'win' : 'lose');
+  if(won && stage < STAGES.length - 1 && !params.get('shot')){ showDraft(); render(); return; }
   const screen = $('end-screen');
   screen.classList.remove('hidden');
   screen.querySelector('.end-copy').classList.toggle('defeat', !won);
-  $('end-eyebrow').textContent = won ? 'THE COURT IS BROKEN' : 'THE LAST STAR FADES';
+  $('end-eyebrow').textContent = won ? 'PONDLIGHT CHAMPION' : 'THE POND GOES QUIET';
   $('end-title').textContent = won ? 'VICTORY' : 'DEFEAT';
   $('end-text').textContent = won
-    ? 'The Hollow King\'s crown cracks, and dawn returns to Emberfall.'
-    : 'Ash covers the table. Shuffle, breathe, and duel again.';
+    ? 'King Mudbeak surrenders the Golden Lily. Captain Duck rules the pond!'
+    : STAGES[stage].name+' wins this round. Shake off the pondweed and rematch.';
   $('end-stats').innerHTML =
     '<div><span>Turns</span><strong>'+S.turn+'</strong></div>'+
     '<div><span>Damage dealt</span><strong>'+S.stats.damage+'</strong></div>'+
-    '<div><span>Champions slain</span><strong>'+S.stats.slain+'</strong></div>'+
+    '<div><span>Critters splashed</span><strong>'+S.stats.slain+'</strong></div>'+
     '<div><span>Glory</span><strong>'+S.player.glory+'</strong></div>';
   render();
+}
+
+/* ---------- campaign draft ---------- */
+function showDraft(){
+  const pool = shuffle(Object.keys(CARDS).filter(id => CARDS[id].cost >= 3)).slice(0,3);
+  $('draft-title').textContent = 'You beat '+STAGES[stage].name+'!';
+  $('draft-sub').textContent = 'Draft 1 card into your deck, then face '+STAGES[stage+1].name+' '+STAGES[stage+1].glyph;
+  $('draft-cards').innerHTML = pool.map(id =>
+    '<button class="draft-pick" data-draft="'+id+'">'+cardHTML(makeCard(id))+'<span>Add to deck</span></button>').join('');
+  document.querySelectorAll('[data-draft]').forEach(btn =>
+    btn.addEventListener('click', () => {
+      drafted.push(btn.dataset.draft);
+      stage += 1;
+      $('draft-screen').classList.add('hidden');
+      newGame(); sound('win');
+    }));
+  $('draft-screen').classList.remove('hidden');
 }
 
 /* ---------- playing cards ---------- */
@@ -190,9 +217,9 @@ function resonanceStep(side, def){
   else { S.lastElement = def.element; S.resonance = 1; }
   if(S.resonance >= 3){
     S.resonance = 0; S.lastElement = null;
-    log('RESONANCE! A starfall strikes the King for 2. You draw a card.','good');
-    setMessage('✦ RESONANCE — starfall! ✦');
-    fxAt('enemy-hero', '✦ -2', 'gold');
+    log('RIPPLE CHAIN! A wave splashes '+STAGES[stage].name+' for 2. You draw a card.','good');
+    setMessage('🌊 RIPPLE CHAIN — splash! 🌊');
+    fxAt('enemy-hero', '🌊 -2', 'gold');
     burstAt('enemy-hero');
     damageHero(S.enemy, 2, S.player);
     drawCard(S.player);
@@ -206,7 +233,7 @@ function playCard(side, card, opts={}){
   side.hand.splice(idx,1);
   side.mana -= def.cost;
   if(side.isPlayer) S.stats.cards += 1;
-  log((side.isPlayer ? 'You play ' : 'The King plays ') + def.name + '.', side.isPlayer ? 'good' : 'bad');
+  log((side.isPlayer ? 'You play ' : STAGES[stage].name+' plays ') + def.name + '.', side.isPlayer ? 'good' : 'bad');
   sound('play');
   if(def.type === 'creature'){
     let slot = opts.slot;
@@ -269,7 +296,7 @@ function attack(side, attacker, target){
   const aDef = CARDS[attacker.defId];
   sound('attack');
   if(target.hero){
-    log(aDef.name+' strikes '+(target.hero.isPlayer ? 'you' : 'the King')+' for '+attacker.atk+'.', side.isPlayer?'good':'bad');
+    log(aDef.name+' strikes '+(target.hero.isPlayer ? 'you' : STAGES[stage].name)+' for '+attacker.atk+'.', side.isPlayer?'good':'bad');
     damageHero(target.hero, attacker.atk, side);
     if((aDef.keywords||[]).includes('Drain')) healHero(side, attacker.atk);
   } else {
@@ -297,7 +324,7 @@ function selectHand(card){
   if(!canAfford(S.player, card)) setMessage(def.name+' costs '+def.cost+' ◆ — not enough mana.');
   else if(def.type === 'creature') setMessage('Choose a glowing slot for '+def.name+', or press Enter.');
   else if(def.target === 'enemyAny') setMessage('Choose an enemy target for '+def.name+'.');
-  else if(def.target === 'friendlyCreature') setMessage('Choose a friendly champion to bless.');
+  else if(def.target === 'friendlyCreature') setMessage('Choose a friendly critter to bless.');
   else setMessage('Press Enter or “Cast spell” to unleash '+def.name+'.');
   sound('select');
   render();
@@ -320,7 +347,7 @@ function tryPlaySelected(opts={}){
   }
   S.selectedHand = null;
   playCard(S.player, card, opts);
-  if(!S.over) setMessage('Well played. Attack with a glowing champion, or end your turn.');
+  if(!S.over) setMessage('Well played. Attack with a glowing critter, or end your turn.');
   render();
 }
 function clickCreature(side, creature){
@@ -352,7 +379,7 @@ function clickCreature(side, creature){
   if(attacker){
     const guards = guardsOf(S.enemy);
     if(guards.length && !guards.includes(creature)){
-      setMessage('A Guard champion blocks the way!');
+      setMessage('A Guard critter blocks the way!');
       render(); return;
     }
     S.selectedAttacker = null;
@@ -369,10 +396,10 @@ function clickHero(side){
   }
   const attacker = S.player.board.find(c => c && c.uid === S.selectedAttacker);
   if(attacker){
-    if(guardsOf(S.enemy).length){ setMessage('A Guard champion blocks the way!'); render(); return; }
+    if(guardsOf(S.enemy).length){ setMessage('A Guard critter blocks the way!'); render(); return; }
     S.selectedAttacker = null;
     attack(S.player, attacker, {hero:S.enemy});
-    if(!S.over) setMessage('A direct hit! The King reels.');
+    if(!S.over) setMessage('A direct hit! '+STAGES[stage].name+' reels.');
     render();
   }
 }
@@ -380,7 +407,7 @@ async function endPlayerTurn(){
   if(S.phase !== 'player' || S.over) return;
   S.phase = 'enemy';
   S.selectedHand = null; S.selectedAttacker = null;
-  setMessage('The Hollow King stirs…');
+  setMessage(STAGES[stage].name+' is plotting…');
   render();
   await sleep(650);
   await enemyTurn();
@@ -388,12 +415,12 @@ async function endPlayerTurn(){
   S.turn += 1;
   S.phase = 'player';
   startTurn(S.player);
-  setMessage('Your move, Ember Knight. Turn '+S.turn+'.');
+  setMessage('Your move, Captain Duck. Turn '+S.turn+'.');
   sound('turn');
   render();
 }
 
-/* ---------- the Hollow King's mind ---------- */
+/* ---------- the rival's mind ---------- */
 function aiSpellTarget(card){
   const def = CARDS[card.defId];
   const mine = boardCreatures(S.enemy), theirs = boardCreatures(S.player);
@@ -441,7 +468,7 @@ async function enemyTurn(){
     }
     if(!played) break;
   }
-  // Attack with every ready champion.
+  // Attack with every ready critter.
   for(const creature of [...side.board]){
     if(S.over) return;
     if(!creature || !creature.canAttack || creature.atk <= 0) continue;
@@ -474,7 +501,7 @@ function cardHTML(card, extraClass=''){
     '<div class="cost">'+d.cost+'</div><div class="rarity">'+rarity+'</div>'+
     '<div class="art"><div class="glyph">'+d.glyph+'</div></div>'+
     '<div class="name">'+d.name+'</div>'+
-    '<div class="type">'+ELEMENT_LABEL[d.element]+' · '+(d.type==='creature'?'Champion':'Spell')+'</div>'+
+    '<div class="type">'+ELEMENT_LABEL[d.element]+' · '+(d.type==='creature'?'Critter':'Spell')+'</div>'+
     '<div class="text">'+d.text+'</div>'+stats+'</div>';
 }
 function creatureHTML(side, c){
@@ -517,8 +544,12 @@ function renderBoard(el, side){
 function render(){
   if(!S) return;
   const p = S.player, e = S.enemy;
+  $('enemy-name').textContent = STAGES[stage].name;
+  $('enemy-title').textContent = 'Match '+(stage+1)+' of 3 · '+STAGES[stage].title;
+  $('enemy-glyph').textContent = STAGES[stage].glyph;
+  $('stage-label').textContent = '🦫 → 🪶 → 👑  Match '+(stage+1)+' of 3'+(drafted.length ? ' · +'+drafted.length+' drafted' : '');
   $('turn-banner').textContent = S.over ? 'The duel is decided'
-    : 'Turn '+S.turn+' · '+(S.phase==='player' ? 'Your move' : 'King\'s move');
+    : 'Turn '+S.turn+' · '+(S.phase==='player' ? 'Your move' : 'Rival move');
   $('message').textContent = S.message;
   $('enemy-hp').textContent = Math.max(0,e.hp)+' / '+e.maxHp;
   $('enemy-hp-num').textContent = Math.max(0,e.hp);
@@ -689,7 +720,7 @@ function place(side, slot, defId, opts={}){
 }
 function setHand(side, ids){ side.hand = ids.map(makeCard); }
 function shotBattle(climax=false){
-  newGame();
+  stage = 1; newGame();
   const p = S.player, e = S.enemy;
   S.turn = climax ? 9 : 7;
   p.hp = climax ? 17 : 24; e.hp = climax ? 9 : 19;
@@ -709,24 +740,24 @@ function shotBattle(climax=false){
   setHand(e, ['voidAcolyte','frostNova','stormHawk','spark','crystalGolem']);
   S.resonance = 2; S.lastElement = 'fire';
   S.log = [
-    {text:'Flame Dancer strikes the King for 4.', cls:'good'},
-    {text:'RESONANCE is one spark from starfall.', cls:'good'},
-    {text:'The King plays Crystal Golem.', cls:'bad'},
-    {text:'Grove Guardian heals you for 3.', cls:''},
+    {text:'Firefly Dancer splashes Madame Heron for 4.', cls:'good'},
+    {text:'RIPPLE CHAIN is one card from a splash.', cls:'good'},
+    {text:'Madame Heron plays Boulder Badger.', cls:'bad'},
+    {text:'Old Willow heals you for 3.', cls:''},
   ];
   const focus = p.hand[0];
   S.selectedHand = focus.uid; S.focusUid = focus.uid;
-  setMessage(climax ? '✦ RESONANCE — one spark from starfall! ✦'
-                    : 'Ash Phoenix is ready. Choose its landing slot.');
+  setMessage(climax ? '🌊 RIPPLE CHAIN — one card from a splash! 🌊'
+                    : 'Sunrise Phoenix is ready. Choose its landing slot.');
   $('title-screen').classList.add('hidden');
   render();
   if(climax){
-    setTimeout(() => { fxAt('enemy-hero','✦ STARFALL ✦','gold'); burstAt('enemy-hero'); }, 250);
+    setTimeout(() => { fxAt('enemy-hero','🌊 SPLASH 🌊','gold'); burstAt('enemy-hero'); }, 250);
     setTimeout(() => fxAtCreature(e.board[1], '-4', ''), 450);
   }
 }
 function shotEnd(won){
-  shotBattle(false);
+  shotBattle(false); stage = 2;
   S.stats = {damage:31, cards:14, slain:6};
   S.turn = 11;
   if(won){ S.enemy.hp = 0; S.player.hp = 13; } else { S.player.hp = 0; S.enemy.hp = 8; }
@@ -745,8 +776,10 @@ function titleCards(){
     cardHTML(makeCard(id))+'</div>').join('');
 }
 function startFromTitle(){
+  stage = 0; drafted = [];
   $('title-screen').classList.add('hidden');
   $('end-screen').classList.add('hidden');
+  $('draft-screen').classList.add('hidden');
   newGame();
   sound('turn');
 }
@@ -769,7 +802,7 @@ document.querySelectorAll('[data-close-help]').forEach(b =>
   b.addEventListener('click', () => $('help-screen').classList.add('hidden')));
 $('play-btn').addEventListener('click', () => tryPlaySelected());
 $('end-btn').addEventListener('click', endPlayerTurn);
-$('restart-btn').addEventListener('click', () => { $('end-screen').classList.add('hidden'); newGame(); });
+$('restart-btn').addEventListener('click', () => { $('end-screen').classList.add('hidden'); $('draft-screen').classList.add('hidden'); newGame(); });
 $('sound-btn').addEventListener('click', () => {
   soundOn = !soundOn;
   $('sound-btn').textContent = soundOn ? '♪' : '∅';
@@ -794,7 +827,7 @@ document.addEventListener('keydown', (ev) => {
   else if(ev.key === 'e' || ev.key === 'E' || ev.key === ' '){ ev.preventDefault(); endPlayerTurn(); }
   else if(ev.key === 'Escape'){
     S.selectedHand = null; S.selectedAttacker = null;
-    setMessage('Choose a card, champion.'); render();
+    setMessage('Choose a card, Captain.'); render();
   }
   else if(ev.key === 'a' || ev.key === 'A'){
     const ready = S.player.board.filter(c => c && c.canAttack);
@@ -802,7 +835,7 @@ document.addEventListener('keydown', (ev) => {
       const idx = ready.findIndex(c => c.uid === S.selectedAttacker);
       const next = ready[(idx+1) % ready.length];
       S.selectedAttacker = next.uid; S.selectedHand = null;
-      setMessage(CARDS[next.defId].name+' is ready — click a target, or press A for the next champion.');
+      setMessage(CARDS[next.defId].name+' is ready — click a target, or press A for the next critter.');
       render();
     }
   }
@@ -816,4 +849,5 @@ if(shot === 'battle') shotBattle(false);
 else if(shot === 'climax') shotBattle(true);
 else if(shot === 'victory') shotEnd(true);
 else if(shot === 'defeat') shotEnd(false);
+else if(shot === 'draft'){ stage = 0; $('title-screen').classList.add('hidden'); showDraft(); }
 else if(shot === 'play') $('title-screen').classList.add('hidden');

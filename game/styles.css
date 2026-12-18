@@ -292,3 +292,46 @@ button{font-family:inherit;cursor:pointer}
 #focus-card .card .type{font-size:8px;letter-spacing:.04em}
 #focus-card .card .text{font-size:10.5px;margin-left:20px;margin-right:20px}
 .title-cards .card .type{font-size:8px;letter-spacing:.04em}
+
+/* ===== Pondlight League: bright pond theme ===== */
+body{
+  background:
+    radial-gradient(1100px 520px at 50% -10%, #ffe9a8 0%, transparent 55%),
+    radial-gradient(900px 620px at 88% 112%, #2fbfa5 0%, transparent 55%),
+    radial-gradient(760px 520px at 6% 104%, #ff9d76 0%, transparent 52%),
+    linear-gradient(180deg,#123a5e 0%,#0e5a6d 42%,#0a7a6b 78%,#0b5e57 100%);
+}
+#arena{
+  background:
+    radial-gradient(640px 300px at 50% 40%, rgba(255,233,168,.30), transparent 65%),
+    radial-gradient(ellipse at 50% 52%, rgba(64,196,170,.75), rgba(16,110,110,.85) 62%, rgba(8,64,78,.95));
+  border-color:rgba(255,233,168,.75);
+}
+#arena::before{content:"🪷";font-size:300px;color:rgba(255,255,255,.10)}
+.panel{background:linear-gradient(180deg,rgba(10,58,74,.92),rgba(8,44,62,.94));border-color:rgba(255,233,168,.55)}
+.card .art{background:
+  radial-gradient(circle at 50% 92%, color-mix(in srgb,var(--accent) 85%,white) 0, transparent 52%),
+  radial-gradient(circle at 20% 16%, rgba(255,255,255,.9) 0 3px, transparent 4px),
+  radial-gradient(circle at 80% 24%, rgba(255,255,255,.8) 0 3px, transparent 4px),
+  linear-gradient(180deg,rgba(255,255,255,.38),rgba(0,0,0,.14))}
+.card .glyph,.creature .glyph{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.portrait.knight{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc94d 55%,#e08a00)}
+.portrait.king{background:radial-gradient(circle at 35% 30%,#b8f1e4,#2a9d8f 55%,#14524a)}
+.overlay{background:radial-gradient(920px 560px at 50% 30%,rgba(255,214,120,.40),transparent 62%),linear-gradient(180deg,rgba(8,52,74,.66),rgba(6,40,58,.90))}
+.title-copy h1{color:#fffbe8;text-shadow:0 0 36px rgba(255,214,120,.85),0 8px 0 rgba(146,84,4,.5),0 22px 48px rgba(0,0,0,.6)}
+#stage-label{text-align:center;font-size:13px;letter-spacing:.06em;color:#ffe9a8;
+  border:1px solid rgba(255,233,168,.4);border-radius:999px;padding:7px 8px;background:rgba(0,0,0,.25)}
+.draft-copy{text-align:center;padding:26px;max-width:860px}
+.draft-copy h2{margin:10px 0 4px;font-size:56px;color:#fffbe8;text-shadow:0 0 36px rgba(255,214,120,.8),0 16px 44px rgba(0,0,0,.65)}
+.draft-copy p{font-size:19px;color:#eafff6;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+#draft-cards{display:flex;gap:26px;justify-content:center;margin-top:26px}
+.draft-pick{background:rgba(255,255,255,.08);border:2px solid rgba(255,233,168,.5);border-radius:20px;
+  padding:16px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .16s,box-shadow .16s}
+.draft-pick:hover{transform:translateY(-8px) scale(1.04);box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 30px rgba(255,214,120,.55)}
+.draft-pick .card{width:168px;height:220px;border-radius:16px}
+.draft-pick .card .art{height:104px;margin-top:28px}
+.draft-pick .card .glyph{font-size:68px}
+.draft-pick .card .name{font-size:16px;min-height:34px}
+.draft-pick .card .text{font-size:12px;margin-left:20px;margin-right:20px}
+.draft-pick span{color:#2a1703;font-weight:800;background:linear-gradient(180deg,#ffe9a8,#e8b64c);
+  border-radius:999px;padding:7px 20px;font-size:14px}
