@@ -536,3 +536,54 @@ body{
   #pet-bubble{right:82px;bottom:78px;font-size:13px;max-width:170px;padding:8px 11px}
   #pet-name{font-size:11px;padding:1px 10px}
 }
+
+/* ===== Mimi alive: idle sway, hops, wiggles, hearts ===== */
+#desk-pet{animation:petSway 3.6s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes petSway{
+  0%,100%{transform:rotate(-2deg) translateY(0)}
+  30%{transform:rotate(1.6deg) translateY(-4px)}
+  55%{transform:rotate(-1deg) translateY(-7px)}
+  78%{transform:rotate(2.2deg) translateY(-2px)}
+}
+#pet-img{animation:petBreathe 2.4s ease-in-out infinite}
+@keyframes petBreathe{
+  0%,100%{transform:scale(1,1)}
+  50%{transform:scale(1.025,.975)}
+}
+#desk-pet.act-hop{animation:petHop .78s cubic-bezier(.25,1.6,.4,1)}
+@keyframes petHop{
+  0%{transform:translateY(0) scale(1.08,.88)}
+  38%{transform:translateY(-42px) rotate(-5deg) scale(.95,1.07)}
+  68%{transform:translateY(0) scale(1.1,.86)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+#desk-pet.act-wiggle{animation:petWiggle .85s ease-in-out}
+@keyframes petWiggle{
+  0%,100%{transform:rotate(0)}
+  18%{transform:rotate(-7deg) translateX(-4px)}
+  38%{transform:rotate(6deg) translateX(4px)}
+  58%{transform:rotate(-5deg) translateX(-3px)}
+  78%{transform:rotate(4deg) translateX(3px)}
+}
+#desk-pet.act-spin{animation:petSpin .9s cubic-bezier(.3,1.4,.4,1)}
+@keyframes petSpin{
+  0%{transform:rotateY(0) translateY(0)}
+  50%{transform:rotateY(180deg) translateY(-26px) scale(1.05)}
+  100%{transform:rotateY(360deg) translateY(0)}
+}
+#desk-pet.act-peek{animation:petPeek 1.1s ease-in-out}
+@keyframes petPeek{
+  0%,100%{transform:translateY(0) rotate(0)}
+  35%{transform:translateY(20px) rotate(-4deg)}
+  65%{transform:translateY(-10px) rotate(3deg)}
+}
+.pet-heart{
+  position:absolute;z-index:4;pointer-events:none;line-height:1;
+  animation:heartFloat 1.5s ease-out forwards;
+  filter:drop-shadow(0 3px 6px rgba(220,80,150,.55));
+}
+@keyframes heartFloat{
+  0%{opacity:0;transform:translateY(6px) scale(.5) rotate(-8deg)}
+  22%{opacity:1}
+  100%{opacity:0;transform:translateY(-88px) scale(1.25) rotate(14deg)}
+}

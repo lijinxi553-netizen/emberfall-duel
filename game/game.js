@@ -928,6 +928,41 @@ function petSay(kind, force=false){
   }catch(err){ /* voice is a garnish */ }
 }
 
+/* ---------- Mimi idle life: random little actions ---------- */
+(function petLife(){
+  const pet = document.getElementById('desk-pet');
+  if(!pet) return;
+  const actions = ['act-hop','act-wiggle','act-spin','act-peek'];
+  function hearts(n){
+    for(let i=0;i<n;i++){
+      const h = document.createElement('span');
+      h.className = 'pet-heart';
+      h.textContent = ['💗','💖','✨','🌸'][Math.floor(rand()*4)];
+      h.style.left = (18 + rand()*62) + '%';
+      h.style.bottom = (72 + rand()*22) + '%';
+      h.style.fontSize = (15 + rand()*13) + 'px';
+      h.style.animationDelay = (i*0.13) + 's';
+      pet.appendChild(h);
+      setTimeout(() => h.remove(), 1900);
+    }
+  }
+  setInterval(() => {
+    if(document.hidden) return;
+    const act = actions[Math.floor(rand() * actions.length)];
+    pet.classList.remove(...actions);
+    void pet.offsetWidth;
+    pet.classList.add(act);
+    if(rand() < 0.65) hearts(3);
+    setTimeout(() => pet.classList.remove(act), 1150);
+  }, 3400);
+  pet.style.pointerEvents = 'auto';
+  pet.addEventListener('click', () => {
+    pet.classList.remove(...actions); void pet.offsetWidth;
+    pet.classList.add('act-hop'); hearts(5);
+    petSay('play', true);
+  });
+})();
+
 /* ---------- mouse sparkle trail ---------- */
 (function mouseTrail(){
   const glyphs = ['✦','✧','🌸','🫧','✦','💧'];
