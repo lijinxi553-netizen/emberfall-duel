@@ -528,3 +528,11 @@ body{
 @media (max-width:1080px){#desk-pet{display:none}}
 #pet-bubble{z-index:3;right:118px}
 #pet-img{position:relative;z-index:1}
+
+/* pet visible on phones too */
+@media (max-width:1080px){
+  #desk-pet{display:block;width:104px;right:8px;bottom:4px}
+  #pet-img{width:104px;height:82px;border-radius:20px}
+  #pet-bubble{right:82px;bottom:78px;font-size:13px;max-width:170px;padding:8px 11px}
+  #pet-name{font-size:11px;padding:1px 10px}
+}

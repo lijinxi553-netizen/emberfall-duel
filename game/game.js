@@ -798,6 +798,8 @@ function startFromTitle(){
   $('draft-screen').classList.add('hidden');
   newGame();
   sound('turn');
+  startBgm();
+  petSay('turn', true);
 }
 document.querySelectorAll('.difficulty button').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -822,7 +824,8 @@ $('restart-btn').addEventListener('click', () => { $('end-screen').classList.add
 $('sound-btn').addEventListener('click', () => {
   soundOn = !soundOn;
   $('sound-btn').textContent = soundOn ? '♪' : '∅';
-  if(soundOn) sound('select');
+  if(soundOn){ sound('select'); startBgm(); }
+  else { stopBgm(); if('speechSynthesis' in window) speechSynthesis.cancel(); }
 });
 $('enemy-hero').addEventListener('click', () => clickHero(S.enemy));
 document.addEventListener('keydown', (ev) => {
@@ -856,6 +859,37 @@ document.addEventListener('keydown', (ev) => {
     }
   }
 });
+
+/* ---------- gentle pond BGM (synthesized, no files) ---------- */
+let bgmTimer = null, bgmStep = 0;
+const BGM_MELODY = [523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25];
+const BGM_BASS = [130.81,196,146.83,196,164.81,196,146.83,196];
+function bgmNote(freq, dur, vol, type='sine'){
+  if(!audioCtx) return;
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  const t = audioCtx.currentTime;
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(vol, t + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(t); osc.stop(t + dur + 0.05);
+}
+function startBgm(){
+  if(bgmTimer || !soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+  }catch(err){ return; }
+  bgmTimer = setInterval(() => {
+    if(!soundOn) return;
+    const i = bgmStep++;
+    bgmNote(BGM_MELODY[i % BGM_MELODY.length], 0.85, 0.045, 'triangle');
+    if(i % 2 === 0) bgmNote(BGM_BASS[(i/2) % BGM_BASS.length], 1.7, 0.05, 'sine');
+    if(i % 8 === 4) bgmNote(1567.98, 0.5, 0.018, 'sine');
+  }, 430);
+}
+function stopBgm(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; } }
 
 /* ---------- Mimi the desk pet: soft cute voice ---------- */
 const PET_LINES = {
