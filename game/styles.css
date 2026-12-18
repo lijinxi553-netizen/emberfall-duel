@@ -475,3 +475,15 @@ body{
 }
 #midline::before,#midline::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)}
 #arena::before{font-size:74px;top:6px;left:auto;right:18%;transform:none}
+
+/* mouse sparkle trail */
+.trail{
+  position:fixed;z-index:60;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);
+  animation:trailFade .75s ease-out forwards;
+  text-shadow:0 0 10px rgba(255,214,120,.95),0 0 22px rgba(255,158,207,.8);
+}
+@keyframes trailFade{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg)}
+  100%{opacity:0;transform:translate(-50%,-140%) scale(.25) rotate(140deg)}
+}

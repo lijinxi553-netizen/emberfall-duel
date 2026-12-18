@@ -853,6 +853,25 @@ document.addEventListener('keydown', (ev) => {
   }
 });
 
+/* ---------- mouse sparkle trail ---------- */
+(function mouseTrail(){
+  const glyphs = ['✦','✧','🌸','🫧','✦','💧'];
+  let last = 0;
+  addEventListener('pointermove', (ev) => {
+    const now = performance.now();
+    if(now - last < 26) return;
+    last = now;
+    const node = document.createElement('span');
+    node.className = 'trail';
+    node.textContent = glyphs[Math.floor(rand() * glyphs.length)];
+    node.style.left = (ev.clientX + (rand()*22 - 11)) + 'px';
+    node.style.top = (ev.clientY + (rand()*18 - 9)) + 'px';
+    node.style.fontSize = (16 + rand()*16) + 'px';
+    document.body.appendChild(node);
+    setTimeout(() => node.remove(), 780);
+  }, {passive:true});
+})();
+
 starfield();
 titleCards();
 newGame();
