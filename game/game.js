@@ -859,15 +859,15 @@ document.addEventListener('keydown', (ev) => {
 
 /* ---------- Mimi the desk pet: soft cute voice ---------- */
 const PET_LINES = {
-  play: ['好厉害呀～','这张牌出得真棒！','哇，漂亮的一手！','船长最棒啦～','就是这样，冲鸭！'],
-  spell: ['魔法闪闪发光耶！','哇，好漂亮的法术～','对面要倒霉啦，嘿嘿'],
-  attack: ['打得好！','就是这样，揍他！','好痛的样子，嘿嘿～'],
-  ripple: ['涟漪连锁，好帅呀！','哗啦啦，水花四溅～'],
-  draft: ['选这张选这张！','新伙伴来啦～','牌组越来越强了呢'],
-  win: ['赢啦赢啦！船长最厉害！','太棒了，抱抱～'],
-  lose: ['没关系没关系，再来一局嘛','呜呜，下一局一定赢'],
-  turn: ['轮到我们啦～','想想出哪张好呢'],
-  hurt: ['哎呀，好痛……','船长小心呀！'],
+  play: ['Nice play~!','Ooh, great card!','Wow, so clever!','Go go, Captain!','That one is perfect~'],
+  spell: ['Sparkly magic~!','Ooh, pretty spell!','Hehe, they are in trouble~'],
+  attack: ['Great hit!','Yes! Bonk them!','Ouchie~ hehe'],
+  ripple: ['Ripple chain, so cool!','Splash splash~!'],
+  draft: ['Pick this one, pick this one!','A new friend~!','Our deck keeps growing!'],
+  win: ['We won, we won! Captain is the best!','Yay~! Hugs for you!'],
+  lose: ['It is okay~ one more game?','Aw... we will win next time!'],
+  turn: ['Our turn~!','Hmm, which card today?'],
+  hurt: ['Owie... that hurt','Careful, Captain!'],
 };
 let petTimer = null, lastPetAt = 0;
 function petSay(kind, force=false){
@@ -885,11 +885,10 @@ function petSay(kind, force=false){
   try{
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text.replace(/[～💕]/g,''));
-    u.lang = 'zh-CN'; u.pitch = 1.9; u.rate = 1.08; u.volume = 0.85;
+    u.lang = 'en-US'; u.pitch = 1.85; u.rate = 1.05; u.volume = 0.85;
     const voices = speechSynthesis.getVoices();
-    const cute = voices.find(v => /zh|cmn/i.test(v.lang) && /female|xiaoxiao|ting|mei|yao/i.test(v.name))
-      || voices.find(v => /zh|cmn/i.test(v.lang))
-      || voices.find(v => /ja/i.test(v.lang));
+    const cute = voices.find(v => /^en/i.test(v.lang) && /female|samantha|zira|aria|jenny|google us english/i.test(v.name))
+      || voices.find(v => /^en/i.test(v.lang));
     if(cute) u.voice = cute;
     speechSynthesis.speak(u);
   }catch(err){ /* voice is a garnish */ }
