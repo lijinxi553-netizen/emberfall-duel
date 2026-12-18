@@ -419,3 +419,59 @@ body{
   border-color:#fff;color:#fff;
 }
 .title-copy h1{text-shadow:0 0 36px rgba(255,182,220,.9),0 8px 0 rgba(190,90,160,.45),0 22px 48px rgba(20,50,100,.55)}
+
+/* ===== Pond scenery battle table ===== */
+#arena{
+  background:
+    radial-gradient(520px 220px at 50% 6%, rgba(255,236,170,.55), transparent 62%),
+    radial-gradient(340px 180px at 12% 88%, rgba(255,182,220,.35), transparent 65%),
+    radial-gradient(340px 180px at 88% 88%, rgba(168,236,255,.40), transparent 65%),
+    repeating-radial-gradient(ellipse 420px 150px at 50% 52%, rgba(255,255,255,.07) 0 2px, transparent 2px 46px),
+    linear-gradient(180deg,#7fd4e8 0%,#4fb8c9 26%,#35a894 58%,#2b8f7d 100%);
+  border:3px solid #fff;
+  box-shadow:0 24px 60px rgba(20,70,110,.5),0 0 0 5px rgba(255,182,220,.45),0 0 90px rgba(127,212,232,.5) inset;
+}
+#arena::before{content:"☀️";font-size:120px;top:-38px;left:50%;transform:translateX(-50%);inset:auto;opacity:.9;
+  filter:drop-shadow(0 0 34px rgba(255,220,120,.95))}
+#arena::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:54px;pointer-events:none;z-index:1;
+  background:
+    repeating-linear-gradient(90deg, rgba(146,96,52,.85) 0 86px, rgba(110,70,36,.9) 86px 92px),
+    linear-gradient(180deg,#c98d54,#9a683a);
+  border-top:4px solid #e8b877;opacity:.92;
+  mask-image:linear-gradient(180deg,transparent,#000 38%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 38%);
+}
+.pond-decor{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.pond-decor .lily,.pond-decor .reed{position:absolute;line-height:1;filter:drop-shadow(0 5px 7px rgba(10,70,80,.4))}
+.lily{font-size:44px;animation:lilyFloat 4.6s ease-in-out infinite}
+.l1{left:2.5%;top:31%}.l2{left:6%;top:64%;font-size:30px;animation-delay:.7s}
+.l3{right:3%;top:30%;animation-delay:1.2s}.l4{right:6.5%;top:63%;font-size:34px;animation-delay:.4s}
+.l5{left:44%;top:3.5%;font-size:28px;animation-delay:1.6s}.l6{right:40%;bottom:9%;font-size:32px;animation-delay:.9s}
+.reed{font-size:64px;bottom:-8px;opacity:.95;animation:reedSway 5s ease-in-out infinite;transform-origin:50% 100%}
+.r1{left:-6px}.r2{left:34px;font-size:48px;animation-delay:.8s}
+.r3{right:-4px}.r4{right:38px;font-size:46px;animation-delay:1.3s}
+@keyframes lilyFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes reedSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.bubble{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.85);
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.12) 60%);
+  animation:bubbleRise 6s ease-in infinite}
+.b1{width:16px;height:16px;left:14%;bottom:16%}
+.b2{width:11px;height:11px;left:22%;bottom:8%;animation-delay:1.4s}
+.b3{width:19px;height:19px;right:15%;bottom:14%;animation-delay:.7s}
+.b4{width:10px;height:10px;right:24%;bottom:6%;animation-delay:2.2s}
+.b5{width:13px;height:13px;left:49%;bottom:4%;animation-delay:3s}
+@keyframes bubbleRise{0%{transform:translateY(0);opacity:0}18%{opacity:.95}100%{transform:translateY(-300px);opacity:0}}
+.ripple{position:absolute;border:2px solid rgba(255,255,255,.55);border-radius:50%;
+  animation:rippleGrow 4.2s ease-out infinite}
+.rp1{width:120px;height:36px;left:8%;top:46%}
+.rp2{width:150px;height:44px;right:7%;top:44%;animation-delay:1.5s}
+.rp3{width:190px;height:54px;left:41%;top:47%;animation-delay:2.6s}
+@keyframes rippleGrow{0%{transform:scale(.45);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+.slot{
+  border:2px dashed rgba(255,255,255,.75);
+  background:radial-gradient(ellipse at 50% 62%,rgba(255,255,255,.42),rgba(255,255,255,.08) 68%);
+  color:rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(10,80,90,.25) inset;
+}
+#midline::before,#midline::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)}
+#arena::before{font-size:74px;top:6px;left:auto;right:18%;transform:none}
